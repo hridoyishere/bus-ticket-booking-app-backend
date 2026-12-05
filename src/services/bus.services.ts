@@ -59,7 +59,7 @@ export const addBus = async (data: Bus) => {
           bus_id,
           number,
           "isBooked",
-          "passengerName",
+          "passengerName"
         )
         VALUES ${placeholders.join(", ")}`,
         values
@@ -85,4 +85,24 @@ export const addBus = async (data: Bus) => {
     // 8. Release database connection
     client.release();
   }
+};
+
+// GET ALL BUS
+export const getAllBuses = async () => {
+  const result = await db.query(`
+    SELECT
+      id,
+      name,
+      type,
+      "from",
+      "to",
+      departure,
+      arrival,
+      price,
+      "imageUrl"
+    FROM buses
+    ORDER BY id DESC
+  `);
+
+  return result.rows;
 };
